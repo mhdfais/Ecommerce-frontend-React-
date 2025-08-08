@@ -6,7 +6,6 @@ import {
   shippingInitialValues,
 } from "../utils/validations/ShippingFormValidator";
 import { useNavigate } from "react-router-dom";
-import type { shippingFormData } from "../types/Types";
 import toast from "react-hot-toast";
 import { clearCart } from "../redux/cartSlice";
 import { useEffect } from "react";
@@ -26,7 +25,7 @@ const Checkout = () => {
     }
   },[])
 
-  const handlePlaceOrder = (values: shippingFormData) => {
+  const handlePlaceOrder = () => {
     navigate("/order-success");
     dispatch(clearCart());
     toast.success("order placed...");
