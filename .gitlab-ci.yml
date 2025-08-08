@@ -8,8 +8,8 @@ pages:
   script:
     - npm install
     - npm run build
-    - cp build/index.html build/404.html
-    - mv build deploy
+    - cp dist/index.html dist/404.html
+    - mv dist deploy
   artifacts:
     paths:
       - deploy
