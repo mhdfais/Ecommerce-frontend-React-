@@ -13,29 +13,35 @@ const LoginForm = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const handleLogin = async (values: LoginFormData) => {
-    try {
-      const storedUsers = localStorage.getItem("users");
-      const users = storedUsers ? JSON.parse(storedUsers) : [];
-      if (users.length !== 0) {
-        const user = users.find(
-          (user: UserData) => user.email === values.email
-        );
-        // console.log(user);
-        // console.log(user.password, values.password);
-        if (user && user.password === values.password) {
-          dispatch(login());
-          toast.success("Login successful.");
-          navigate("/");
-        } else {
-          toast.error("User not found, Please register");
-          return;
-        }
-      }
-    } catch (error) {
-      toast.error("Failed to login, please try again");
-      console.log(error);
+  try {
+    const storedUsers = localStorage.getItem("users");
+    const users: UserData[] = storedUsers ? JSON.parse(storedUsers) : [];
+
+    if (users.length === 0) {
+      toast.error("No registered users found. Please sign up first.");
+      return;
     }
-  };
+
+    const user = users.find((u) => u.email === values.email);
+
+    if (!user) {
+      toast.error("Email not found. Please register.");
+      return;
+    }
+
+    if (user.password !== values.password) {
+      toast.error("Incorrect password. Please try again.");
+      return;
+    }
+
+    dispatch(login());
+    toast.success("Login successful.");
+    navigate("/");
+  } catch (error) {
+    toast.error("Failed to login, please try again");
+    console.error(error);
+  }
+};
 
   return (
     <div
