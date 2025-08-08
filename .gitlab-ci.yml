@@ -8,10 +8,11 @@ pages:
   script:
     - npm install
     - npm run build
+    - rm -rf public
     - cp dist/index.html dist/404.html
-    - mv dist deploy
+    - mv dist public
   artifacts:
     paths:
-      - deploy
+      - public
   only:
     - deploy
