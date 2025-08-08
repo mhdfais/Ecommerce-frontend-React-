@@ -8,6 +8,7 @@ import type { RegisterFormData, UserData } from "../types/Types";
 import toast from "react-hot-toast";
 
 const RegisterForm = () => {
+  const navigate=useNavigate()
   const handleRegister = async(values: RegisterFormData) => {
     // setIsCreating(true)
     // console.log(values)
@@ -15,7 +16,7 @@ const RegisterForm = () => {
       // const users=JSON.parse(localStorage.getItem('users'))||[]
       const storedUsers = localStorage.getItem("users");
       const users = storedUsers ? JSON.parse(storedUsers) : [];
-      const navigate=useNavigate()
+      
       if (users.length !== 0) {
         const userExist = users.some(
           (user: UserData) => user.email === values.email
